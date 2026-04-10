@@ -1,0 +1,826 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="warehouse_world">
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-34 -28 22 0 0.5 0.8</pose>
+      </camera>
+    </gui>
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <scene>
+      <ambient>0.62 0.62 0.6 1</ambient>
+      <background>0.94 0.95 0.97 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="warehouse_sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 30 0 0 0</pose>
+      <diffuse>0.98 0.97 0.92 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>300</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.32 0.18 -0.93</direction>
+    </light>
+
+    <plugin filename="ignition-gazebo-physics-system"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-sensors-system"
+            name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-user-commands-system"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+
+    <!-- Large floor so the robot and racks feel proportional at the new scale. -->
+    <model name="floor">
+      <static>true</static>
+      <link name="floor_link">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>56 40 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>56 40 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.6 0.56 1</ambient>
+            <diffuse>0.77 0.75 0.7 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_finish">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>55.6 39.6 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.68 0.66 0.62 1</ambient>
+            <diffuse>0.82 0.8 0.75 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_fence">
+      <static>true</static>
+      <link name="front">
+        <pose>0 19.1 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>55.4 0.25 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>55.4 0.25 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.08 0.09 1</ambient>
+            <diffuse>0.12 0.12 0.14 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="back">
+        <pose>0 -19.1 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>55.4 0.25 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>55.4 0.25 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.08 0.09 1</ambient>
+            <diffuse>0.12 0.12 0.14 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="left">
+        <pose>-27.1 0 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.25 38.2 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.25 38.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.08 0.09 1</ambient>
+            <diffuse>0.12 0.12 0.14 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="right">
+        <pose>27.1 0 1.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.25 38.2 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.25 38.2 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.08 0.09 1</ambient>
+            <diffuse>0.12 0.12 0.14 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="main_passage">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 -0.5 0.003 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.2 31 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.77 0.73 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="entry_passage">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 -13.2 0.003 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.2 10.4 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.77 0.73 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cross_passage">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 0 0.0035 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>27.5 3.2 0.007</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.83 0.16 1</ambient>
+            <diffuse>0.99 0.88 0.2 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="lane_guides">
+      <static>true</static>
+      <link name="link">
+        <visual name="left_guide">
+          <pose>-3.75 -0.5 0.004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.18 31 0.008</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.83 0.16 1</ambient>
+            <diffuse>0.99 0.88 0.2 1</diffuse>
+          </material>
+        </visual>
+        <visual name="right_guide">
+          <pose>3.75 -0.5 0.004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.18 31 0.008</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.83 0.16 1</ambient>
+            <diffuse>0.99 0.88 0.2 1</diffuse>
+          </material>
+        </visual>
+        <visual name="entry_guide">
+          <pose>0 -18.1 0.004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.2 0.18 0.008</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.83 0.16 1</ambient>
+            <diffuse>0.99 0.88 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="spawn_pad">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 -15.2 0.004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 2.2 0.008</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.48 0.24 1</ambient>
+            <diffuse>0.24 0.62 0.32 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- The reference folder only contains JPG previews for the red frame, not a
+         3D mesh, so this is a procedural approximation inspired by that image. -->
+    <model name="steel_canopy_reference">
+      <static>true</static>
+      <link name="link">
+        <visual name="ridge_beam">
+          <pose>0 0 8.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25 30 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.12 0.12 1</ambient>
+            <diffuse>0.86 0.16 0.16 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="left_edge_beam">
+          <pose>-14 0 6.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 30 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.12 0.12 1</ambient>
+            <diffuse>0.86 0.16 0.16 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="right_edge_beam">
+          <pose>14 0 6.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 30 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.12 0.12 1</ambient>
+            <diffuse>0.86 0.16 0.16 1</diffuse>
+          </material>
+        </visual>
+
+        <visual name="left_column_a">
+          <pose>-14 -14 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="left_column_b">
+          <pose>-14 -7 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="left_column_c">
+          <pose>-14 0 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="left_column_d">
+          <pose>-14 7 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="left_column_e">
+          <pose>-14 14 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+
+        <visual name="right_column_a">
+          <pose>14 -14 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="right_column_b">
+          <pose>14 -7 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="right_column_c">
+          <pose>14 0 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="right_column_d">
+          <pose>14 7 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="right_column_e">
+          <pose>14 14 3.25 0 0 0</pose>
+          <geometry><box><size>0.2 0.2 6.5</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+
+        <visual name="rafter_left_a">
+          <pose>-7 -14 7.5 0 -0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_left_b">
+          <pose>-7 -7 7.5 0 -0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_left_c">
+          <pose>-7 0 7.5 0 -0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_left_d">
+          <pose>-7 7 7.5 0 -0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_left_e">
+          <pose>-7 14 7.5 0 -0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+
+        <visual name="rafter_right_a">
+          <pose>7 -14 7.5 0 0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_right_b">
+          <pose>7 -7 7.5 0 0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_right_c">
+          <pose>7 0 7.5 0 0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_right_d">
+          <pose>7 7 7.5 0 0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+        <visual name="rafter_right_e">
+          <pose>7 14 7.5 0 0.1419 0</pose>
+          <geometry><box><size>14.2 0.12 0.12</size></box></geometry>
+          <material><ambient>0.72 0.12 0.12 1</ambient><diffuse>0.86 0.16 0.16 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Enlarged rack scale to better match the robot footprint. -->
+    <model name="rack_north_west">
+      <static>true</static>
+      <pose>-8.3 6.8 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.5665 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.479 1.903 3.133</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>-1.3521 0.9611 -0.0029 1.5708 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>../meshes/environment/warehouse_rack_long.stl</uri>
+              <scale>0.0013 0.0013 0.0013</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_north_center">
+      <static>true</static>
+      <pose>0 6.8 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.5665 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.931 1.903 3.133</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>-1.0785 0.9611 -0.0029 1.5708 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>../meshes/environment/warehouse_rack_short.stl</uri>
+              <scale>0.0013 0.0013 0.0013</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_north_east">
+      <static>true</static>
+      <pose>8.3 6.8 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.5665 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.479 1.903 3.133</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>-1.3521 0.9611 -0.0029 1.5708 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>../meshes/environment/warehouse_rack_long.stl</uri>
+              <scale>0.0013 0.0013 0.0013</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_south_west">
+      <static>true</static>
+      <pose>-8.3 -7.4 0 0 0 3.14159</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.5665 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.479 1.903 3.133</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>-1.3521 0.9611 -0.0029 1.5708 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>../meshes/environment/warehouse_rack_long.stl</uri>
+              <scale>0.0013 0.0013 0.0013</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_south_center">
+      <static>true</static>
+      <pose>0 -7.4 0 0 0 3.14159</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.5665 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.931 1.903 3.133</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>-1.0785 0.9611 -0.0029 1.5708 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>../meshes/environment/warehouse_rack_short.stl</uri>
+              <scale>0.0013 0.0013 0.0013</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_south_east">
+      <static>true</static>
+      <pose>8.3 -7.4 0 0 0 3.14159</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.5665 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.479 1.903 3.133</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>-1.3521 0.9611 -0.0029 1.5708 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>../meshes/environment/warehouse_rack_long.stl</uri>
+              <scale>0.0013 0.0013 0.0013</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Old yellow corner fence brought back from the previous environment. -->
+    <model name="security_fence_back_right">
+      <static>true</static>
+      <pose>21 9.5 0 0 0 0</pose>
+
+      <link name="back_panel">
+        <pose>0 -7.65 0 0 0 0</pose>
+        <collision name="panel_collision">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>8.1 0.06 2.3</size></box></geometry>
+        </collision>
+        <visual name="panel_mesh">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>7.8 0.025 2.05</size></box></geometry>
+          <material>
+            <ambient>0.75 0.77 0.78 0.25</ambient>
+            <diffuse>0.82 0.84 0.85 0.25</diffuse>
+            <specular>0.1 0.1 0.1 0.2</specular>
+          </material>
+        </visual>
+        <visual name="top_rail">
+          <pose>0 0 2.35 0 0 0</pose>
+          <geometry><box><size>8.1 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="bottom_rail">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>8.1 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="left_post">
+          <pose>-4.05 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="mid_left_post">
+          <pose>-2.025 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="mid_post">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="mid_right_post">
+          <pose>2.025 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="right_post">
+          <pose>4.05 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="right_panel">
+        <pose>4.125 0 0 0 0 1.5708</pose>
+        <collision name="panel_collision">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>15.3 0.06 2.3</size></box></geometry>
+        </collision>
+        <visual name="panel_mesh">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>15.0 0.025 2.05</size></box></geometry>
+          <material>
+            <ambient>0.75 0.77 0.78 0.25</ambient>
+            <diffuse>0.82 0.84 0.85 0.25</diffuse>
+            <specular>0.1 0.1 0.1 0.2</specular>
+          </material>
+        </visual>
+        <visual name="top_rail">
+          <pose>0 0 2.35 0 0 0</pose>
+          <geometry><box><size>15.3 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="bottom_rail">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>15.3 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="rear_post">
+          <pose>-7.65 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="rear_mid_post">
+          <pose>-3.825 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="mid_post">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="front_mid_post">
+          <pose>3.825 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="front_post">
+          <pose>7.65 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="front_run">
+        <pose>1.2 7.65 0 0 0 0</pose>
+        <collision name="panel_collision">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>5.7 0.06 2.3</size></box></geometry>
+        </collision>
+        <visual name="panel_mesh">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>5.4 0.025 2.05</size></box></geometry>
+          <material>
+            <ambient>0.75 0.77 0.78 0.25</ambient>
+            <diffuse>0.82 0.84 0.85 0.25</diffuse>
+            <specular>0.1 0.1 0.1 0.2</specular>
+          </material>
+        </visual>
+        <visual name="top_rail">
+          <pose>0 0 2.35 0 0 0</pose>
+          <geometry><box><size>5.7 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="bottom_rail">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>5.7 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="left_post">
+          <pose>-2.85 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="right_post">
+          <pose>2.85 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="left_return">
+        <pose>-4.125 3.225 0 0 0 1.5708</pose>
+        <collision name="panel_collision">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>9.3 0.06 2.3</size></box></geometry>
+        </collision>
+        <visual name="panel_mesh">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><box><size>9.0 0.025 2.05</size></box></geometry>
+          <material>
+            <ambient>0.75 0.77 0.78 0.25</ambient>
+            <diffuse>0.82 0.84 0.85 0.25</diffuse>
+            <specular>0.1 0.1 0.1 0.2</specular>
+          </material>
+        </visual>
+        <visual name="top_rail">
+          <pose>0 0 2.35 0 0 0</pose>
+          <geometry><box><size>9.3 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="bottom_rail">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>9.3 0.08 0.08</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="rear_post">
+          <pose>-4.65 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="front_post">
+          <pose>4.65 0 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="roofed_bay">
+        <pose>-2.025 5.325 0 0 0 0</pose>
+        <collision name="roof_collision">
+          <pose>0 0 2.38 0 0 0</pose>
+          <geometry><box><size>4.05 4.65 0.08</size></box></geometry>
+        </collision>
+        <visual name="roof">
+          <pose>0 0 2.38 0 0 0</pose>
+          <geometry><box><size>4.05 4.65 0.08</size></box></geometry>
+          <material>
+            <ambient>0.8 0.8 0.76 1</ambient>
+            <diffuse>0.88 0.88 0.84 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <visual name="left_front_post">
+          <pose>-1.95 2.175 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="right_front_post">
+          <pose>1.95 2.175 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="left_rear_post">
+          <pose>-1.95 -2.175 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="right_rear_post">
+          <pose>1.95 -2.175 1.2 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.4</size></box></geometry>
+          <material><ambient>0.88 0.76 0.18 1</ambient><diffuse>0.95 0.82 0.2 1</diffuse></material>
+        </visual>
+        <visual name="door_panel">
+          <pose>0 2.22 1.1 0 0 0</pose>
+          <geometry><box><size>3.3 0.03 1.9</size></box></geometry>
+          <material>
+            <ambient>0.75 0.77 0.78 0.2</ambient>
+            <diffuse>0.82 0.84 0.85 0.2</diffuse>
+            <specular>0.1 0.1 0.1 0.2</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
